@@ -1,0 +1,12 @@
+[
+  {
+    "ContainingType": "EHQ.Controllers.TestConnectionController",
+    "Method": "GetStatus",
+    "RelativePath": "api/TestConnection",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,46 @@
+﻿@model IEnumerable<EHQ.Models.Student>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Student Management</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Student
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Package</th>
+                <th>Amount Paid</th>
+                <th>Remaining</th>
+                <th>Remaining Session</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Class</td>
+                    <td>@item.Package</td>
+                    <td>@item.AmountPaid</td>
+                    <td>@item.RemainingBalance</td>
+                    <td>@item.RemainingSession</td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" 
+                         onclick="return confirm('Delete @item.Name?');">
+                        <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

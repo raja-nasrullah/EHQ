@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EHQ</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            /* ===== NAVBAR ===== */
+            .custom-navbar {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            }
+
+            .navbar-brand {
+                font-weight: bold;
+                font-size: 1.3rem;
+            }
+
+            .nav-link {
+                color: white !important;
+            }
+
+                .nav-link:hover {
+                    opacity: 0.8;
+                }
+
+            /* Remove unwanted spacing */
+            main {
+                padding: 0;
+                margin: 0;
+            }
+
+            /* ===== FOOTER ===== */
+            footer {
+                background: #2c3e50;
+                color: white;
+                padding: 20px;
+                text-align: center;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ HEADER (FULL WIDTH) -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+            <div class="container-fluid">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    📚 EHQ
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#features">Features</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#subjects">Subjects</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tutors">Tutors</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#pricing">Pricing</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold" asp-controller="Portal" asp-action="Login">
+                                Login
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- ✅ MAIN CONTENT (NO GAP FIXED) -->
+    <div class="container-fluid p-0">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ✅ FOOTER (FULL WIDTH) -->
+    <footer>
+        <div class="container-fluid">
+            &copy; 2026 - EHQ |
+            <a asp-controller="Home" asp-action="Privacy" class="text-white text-decoration-none">Privacy</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

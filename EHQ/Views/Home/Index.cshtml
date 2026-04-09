@@ -1,0 +1,762 @@
+﻿
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Headquarters - Expert Online Tutoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.6;
+                color: #333;
+            }
+
+            header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1rem 0;
+                position: fixed;
+                width: 100%;
+                top: 0;
+                z-index: 1000;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            nav {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 2rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+                list-style: none;
+            }
+
+                .nav-links a {
+                    color: white;
+                    text-decoration: none;
+                    transition: opacity 0.3s;
+                }
+
+                    .nav-links a:hover {
+                        opacity: 0.8;
+                    }
+
+            .cta-button {
+                background: white;
+                color: #667eea;
+                padding: 0.6rem 1.5rem;
+                border-radius: 25px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: transform 0.3s;
+            }
+
+                .cta-button:hover {
+                    transform: translateY(-2px);
+                }
+
+            .hero {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 120px 2rem 80px;
+                text-align: center;
+                margin-top: 60px;
+            }
+
+                .hero h1 {
+                    font-size: 3rem;
+                    margin-bottom: 1rem;
+                }
+
+                .hero p {
+                    font-size: 1.3rem;
+                    margin-bottom: 2rem;
+                    opacity: 0.95;
+                }
+
+            .hero-buttons {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .btn-primary {
+                background: white;
+                color: #667eea;
+                padding: 1rem 2.5rem;
+                border-radius: 30px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s;
+                border: 2px solid white;
+            }
+
+                .btn-primary:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                }
+
+            .btn-secondary {
+                background: transparent;
+                color: white;
+                padding: 1rem 2.5rem;
+                border-radius: 30px;
+                text-decoration: none;
+                font-weight: 600;
+                border: 2px solid white;
+                transition: all 0.3s;
+            }
+
+                .btn-secondary:hover {
+                    background: white;
+                    color: #667eea;
+                }
+
+            .features {
+                padding: 80px 2rem;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+                .features h2 {
+                    text-align: center;
+                    font-size: 2.5rem;
+                    margin-bottom: 3rem;
+                    color: #333;
+                }
+
+            .feature-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .feature-card {
+                background: white;
+                padding: 2rem;
+                border-radius: 15px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                transition: transform 0.3s;
+                text-align: center;
+            }
+
+                .feature-card:hover {
+                    transform: translateY(-10px);
+                }
+
+            .feature-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .feature-card h3 {
+                margin-bottom: 1rem;
+                color: #667eea;
+            }
+
+            .subjects {
+                background: #f8f9fa;
+                padding: 80px 2rem;
+            }
+
+            .subjects-container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .subjects h2 {
+                text-align: center;
+                font-size: 2.5rem;
+                margin-bottom: 3rem;
+                color: #333;
+            }
+
+            .subject-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .subject-item {
+                background: white;
+                padding: 1.5rem;
+                border-radius: 10px;
+                text-align: center;
+                font-weight: 600;
+                color: #667eea;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+                transition: all 0.3s;
+            }
+
+                .subject-item:hover {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    transform: scale(1.05);
+                }
+
+            .tutors {
+                padding: 80px 2rem;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+                .tutors h2 {
+                    text-align: center;
+                    font-size: 2.5rem;
+                    margin-bottom: 3rem;
+                    color: #333;
+                }
+
+            .tutor-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+            }
+
+            .tutor-card {
+                background: white;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                transition: transform 0.3s;
+            }
+
+                .tutor-card:hover {
+                    transform: translateY(-10px);
+                }
+
+            .tutor-image {
+                width: 100%;
+                height: 250px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 5rem;
+                color: white;
+            }
+
+            .tutor-info {
+                padding: 1.5rem;
+            }
+
+                .tutor-info h3 {
+                    margin-bottom: 0.5rem;
+                    color: #333;
+                }
+
+                .tutor-info p {
+                    color: #666;
+                    margin-bottom: 0.5rem;
+                }
+
+            .rating {
+                color: #ffc107;
+                margin-top: 0.5rem;
+            }
+
+            .pricing {
+                background: #f8f9fa;
+                padding: 80px 2rem;
+            }
+
+            .pricing-container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .pricing h2 {
+                text-align: center;
+                font-size: 2.5rem;
+                margin-bottom: 3rem;
+                color: #333;
+            }
+
+            .pricing-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .pricing-card {
+                background: white;
+                padding: 2.5rem;
+                border-radius: 15px;
+                text-align: center;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                transition: transform 0.3s;
+            }
+
+                .pricing-card:hover {
+                    transform: scale(1.05);
+                }
+
+                .pricing-card.featured {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    transform: scale(1.05);
+                }
+
+                .pricing-card h3 {
+                    font-size: 1.8rem;
+                    margin-bottom: 1rem;
+                }
+
+            .price {
+                font-size: 3rem;
+                font-weight: bold;
+                margin: 1rem 0;
+            }
+
+                .price span {
+                    font-size: 1.2rem;
+                    font-weight: normal;
+                }
+
+            .pricing-features {
+                list-style: none;
+                margin: 2rem 0;
+                text-align: left;
+            }
+
+                .pricing-features li {
+                    padding: 0.5rem 0;
+                    border-bottom: 1px solid rgba(0,0,0,0.1);
+                }
+
+            .pricing-card.featured .pricing-features li {
+                border-bottom: 1px solid rgba(255,255,255,0.2);
+            }
+
+            .pricing-features li:before {
+                content: "✓ ";
+                font-weight: bold;
+                margin-right: 0.5rem;
+            }
+
+            .contact {
+                padding: 80px 2rem;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+                .contact h2 {
+                    text-align: center;
+                    font-size: 2.5rem;
+                    margin-bottom: 3rem;
+                    color: #333;
+                }
+
+            .contact-form {
+                background: white;
+                padding: 2.5rem;
+                border-radius: 15px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+                .form-group label {
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 600;
+                    color: #333;
+                }
+
+                .form-group input,
+                .form-group textarea,
+                .form-group select {
+                    width: 100%;
+                    padding: 0.8rem;
+                    border: 2px solid #e0e0e0;
+                    border-radius: 8px;
+                    font-size: 1rem;
+                    transition: border-color 0.3s;
+                }
+
+                    .form-group input:focus,
+                    .form-group textarea:focus,
+                    .form-group select:focus {
+                        outline: none;
+                        border-color: #667eea;
+                    }
+
+                .form-group textarea {
+                    resize: vertical;
+                    min-height: 120px;
+                }
+
+            .submit-btn {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1rem 2.5rem;
+                border: none;
+                border-radius: 30px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                width: 100%;
+                transition: transform 0.3s;
+            }
+
+                .submit-btn:hover {
+                    transform: translateY(-3px);
+                }
+
+            footer {
+                background: #2c3e50;
+                color: white;
+                padding: 3rem 2rem 1rem;
+            }
+
+            .footer-content {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .footer-section h3 {
+                margin-bottom: 1rem;
+                color: #667eea;
+            }
+
+            .footer-section ul {
+                list-style: none;
+            }
+
+                .footer-section ul li {
+                    margin-bottom: 0.5rem;
+                }
+
+            .footer-section a {
+                color: #bbb;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+                .footer-section a:hover {
+                    color: white;
+                }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 2rem;
+                border-top: 1px solid #444;
+                color: #bbb;
+            }
+            /* Container for the contact links */
+            .contact {
+                display: flex;
+                justify-content: center; /* Centers the whole group on the page */
+                align-items: center; /* Keeps icons and text perfectly leveled */
+                gap: 150px; /* Increase or decrease this number for more/less space */
+                padding: 20px; /* Adds some breathing room around the section */
+            }
+
+                /* Base style for the links */
+                .contact a {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px; /* This adds space between the ICON and its TEXT */
+                    text-decoration: none;
+                }
+
+                    /* Hover effect */
+                    .contact a:hover {
+                        transform: scale(1.1); /* Slightly grows when you hover */
+                    }
+
+                /* Icon Sizing */
+                .contact i {
+                    font-size: 35px; /* Makes the icons large */
+                }
+
+            /* Brand Colors */
+            .fa-whatsapp {
+                color: #25D366;
+            }
+
+            .fa-envelope {
+                color: #EA4335;
+            }
+
+            .fa-instagram {
+                /* Instagram uses a gradient, but a solid color works best for icons */
+                color: #E1306C;
+            }
+
+            @@media (max-width: 768px) {
+                .nav-links {
+                    display: none;
+                }
+
+                .hero h1 {
+                    font-size: 2rem;
+                }
+
+                .hero p {
+                    font-size: 1rem;
+                }
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                📚 Education Headquarters
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#subjects">Subjects</a></li>
+                <li><a href="#tutors">Tutors</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                
+            </ul>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Welcome to Education Headquarters</h1>
+        <p>Your Gateway to Excellence in Online Learning</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">Start Learning Today</a>
+            <a href="#tutors" class="btn-secondary">Meet Our Tutors</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Expert Tutors</h3>
+                <p>Learn from qualified professionals with years of teaching experience and proven track records.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Flexible Schedule</h3>
+                <p>Study when it works best for you, day or night.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Interactive Platform</h3>
+                <p>State-of-the-art virtual classroom with whiteboard, screen sharing, and recording features.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your improvement with detailed analytics and personalized feedback reports.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Learn Anywhere</h3>
+                <p>Access quality education from the comfort of your home with just an internet connection.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Affordable Rates</h3>
+                <p>Premium education at competitive prices with flexible payment plans to suit your budget.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="subjects" class="subjects">
+        <div class="subjects-container">
+            <h2>Subjects We Offer</h2>
+            <div class="subject-grid">
+                <div class="subject-item">Mathematics</div>
+                <div class="subject-item">Physics</div>
+                <div class="subject-item">Chemistry</div>
+                <div class="subject-item">Biology</div>
+                <div class="subject-item">English</div>
+                <div class="subject-item">Computer Science</div>
+                <div class="subject-item">Economics</div>
+                <div class="subject-item">Accounting</div>
+                <div class="subject-item">History</div>
+                <div class="subject-item">Geography</div>
+                <div class="subject-item">Urdu</div>
+                <div class="subject-item">Islamiyat</div>
+                <div class="subject-item">Pak Studies</div>
+                <div class="subject-item">Programming Fundamental</div>
+                <div class="subject-item">Object Oriented Programming(OOP)</div>
+                <div class="subject-item">Certified Ethical Hacker(CEH) Course</div>
+                <div class="subject-item">Certified Ethical Hacker(CEH) Course</div>
+                <div class="subject-item">Physiolog</div>
+                <div class="subject-item">Biochemistry</div>
+                <div class="subject-item">Pharmachology</div>
+                <div class="subject-item">Pathology</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tutors" class="tutors">
+        <h2>Meet Our Expert Tutors</h2>
+        <div class="tutor-grid">
+            <div class="tutor-card">
+                <div class="tutor-image">👨‍🏫</div>
+                <div class="tutor-info">
+                    <h3>Mr. Qudrat Ullah</h3>
+                    <p><strong>Subject:</strong> Mathematics </p>
+                    <p><strong>Experience:</strong> 12+ years</p>
+                    <p>MPhil Mathematics</p>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.9/5</div>
+                </div>
+            </div>
+            <div class="tutor-card">
+                <div class="tutor-image">👨‍🏫</div>
+                <div class="tutor-info">
+                    <h3>Dr. Israr</h3>
+                    <p><strong>Subject: </strong> English</p>
+                    <p><strong>Experience:</strong> 10 years</p>
+                    <p>PhD English linguistics</p>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.8/5</div>
+                </div>
+            </div>
+            <div class="tutor-card">
+                <div class="tutor-image">👨‍🏫</div>
+                <div class="tutor-info">
+                    <h3>Mr. Talha Javed</h3>
+                    <p><strong>Subject:</strong> Physics</p>
+                    <p><strong>Experience:</strong> 9 years</p>
+                    <p>PhD Material Science & Engineering</p>
+                    <div class="rating">⭐⭐⭐⭐ 3.9/5</div>
+                </div>
+            </div>
+            <div class="tutor-card">
+                <div class="tutor-image">👨‍🏫</div>
+                <div class="tutor-info">
+                    <h3>Mr. Muhammad Qasim</h3>
+                    <p><strong>Subject:</strong> Chemistry & Biology</p>
+                    <p><strong>Experience:</strong>  years</p>
+                    <p>MSc Micro-Biology</p>
+                    <div class="rating">⭐⭐⭐⭐⭐ 4.9/5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="pricing-container">
+            <h2>Choose Your Plan</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <div class="price">$29<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>5 Sessions per week</li>
+                        <li>Access to recorded lessons</li>
+                        <li>Whatsapp support</li>
+                        <li>Basic progress reports</li>
+                        <li>Study materials included</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Choose Plan</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Premium</h3>
+                    <div class="price">$79<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>4 Sessions per month</li>
+                        <li>Priority scheduling</li>
+                        <li>24/7 chat support</li>
+                        <li>Detailed analytics</li>
+                        <li>Personalized study plan</li>
+                        <li>Homework help</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Choose Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Ultimate</h3>
+                    <div class="price">$149<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li>Unlimited sessions</li>
+                        <li>Multiple subjects</li>
+                        <li>Dedicated tutor</li>
+                        <li>Weekly progress calls</li>
+                        <li>Exam preparation</li>
+                        <li>College counseling</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="contact">
+
+        <a href="https://wa.me/923311116668" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+    
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=educationheadquater.ehq@gmail.com" target="_blank">
+            <i class="fas fa-envelope"></i> Email Us
+        </a>
+    
+        <a href="https://www.instagram.com/educationheadquarters?igsh=MTYyb2M4OGIyNGU4Zw==" target="_blank">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+    </section>
+
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Education Headquarters is dedicated to providing world-class online tutoring services to students worldwide. We believe in making quality education accessible to everyone.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>📧 educationheadquater.ehq@gmail.com</li>
+                    <li>📞 +92 3311116668 </li>
+                    <li>🕒 Mon-Fri: 8AM - 10PM</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Education Headquarters. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

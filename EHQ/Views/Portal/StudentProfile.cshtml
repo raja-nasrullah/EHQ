@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#4e73df,#1cc88a);
+            display:flex;
+            min-height:100vh;
+            overflow-x:hidden;
+        }
+
+        /* Sidebar */
+        #toggle{
+            display:none;
+        }
+
+        .sidebar{
+            width:250px;
+            background:#2c3e50;
+            color:white;
+            height:100vh;
+            padding:20px;
+            position:fixed;
+            left:0;
+            top:0;
+            transition:0.5s;
+            animation: slideIn 1s ease;
+        }
+
+        @@keyframes slideIn{
+            from{left:-250px;}
+            to{left:0;}
+        }
+
+        .sidebar h2{
+            text-align:center;
+            margin-bottom:30px;
+            letter-spacing:2px;
+        }
+
+        .sidebar ul{
+            list-style:none;
+        }
+
+        .sidebar ul li{
+            margin:20px 0;
+        }
+
+        .sidebar ul li a{
+            text-decoration:none;
+            color:white;
+            padding:10px;
+            display:block;
+            border-radius:8px;
+            transition:0.3s;
+        }
+
+        .sidebar ul li a:hover{
+            background:#1abc9c;
+            transform:translateX(10px);
+        }
+
+        /* Toggle Button */
+        .toggle-btn{
+            position:fixed;
+            top:15px;
+            left:15px;
+            background:white;
+            padding:8px 12px;
+            border-radius:5px;
+            cursor:pointer;
+            z-index:1000;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .toggle-btn:hover{
+            background:#ddd;
+        }
+
+        #toggle:checked ~ .sidebar{
+            left:-250px;
+        }
+
+        #toggle:checked ~ .main{
+            margin-left:0;
+        }
+
+        /* Main Content */
+        .main{
+            margin-left:250px;
+            width:100%;
+            padding:30px;
+            transition:0.5s;
+        }
+
+        .header{
+            color:white;
+            margin-bottom:30px;
+            animation: fadeDown 1s ease;
+        }
+
+        @@keyframes fadeDown{
+            from{opacity:0; transform:translateY(-30px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+        /* Cards */
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 10px 20px rgba(0,0,0,0.2);
+            transition:0.4s;
+            animation: fadeUp 1s ease forwards;
+            opacity:0;
+        }
+
+        .card:nth-child(1){animation-delay:0.2s;}
+        .card:nth-child(2){animation-delay:0.4s;}
+        .card:nth-child(3){animation-delay:0.6s;}
+        .card:nth-child(4){animation-delay:0.8s;}
+
+        @@keyframes fadeUp{
+            to{opacity:1; transform:translateY(0);}
+            from{opacity:0; transform:translateY(40px);}
+        }
+
+        .card:hover{
+            transform:translateY(-10px) scale(1.03);
+            box-shadow:0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .card h3{
+            margin-bottom:10px;
+            color:#4e73df;
+        }
+
+        /* Progress Bar */
+        .progress{
+            background:#eee;
+            border-radius:20px;
+            overflow:hidden;
+            margin-top:10px;
+        }
+
+        .progress-bar{
+            height:12px;
+            border-radius:20px;
+            background:linear-gradient(90deg,#4e73df,#1cc88a);
+            width:0;
+            animation: load 2s forwards;
+        }
+
+        .card:nth-child(1) .progress-bar{width:85%;}
+        .card:nth-child(2) .progress-bar{width:70%;}
+        .card:nth-child(3) .progress-bar{width:60%;}
+        .card:nth-child(4) .progress-bar{width:90%;}
+
+        @@keyframes load{
+            from{width:0;}
+        }
+
+        /* Table */
+        .table-section{
+            margin-top:40px;
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 10px 20px rgba(0,0,0,0.2);
+            animation: fadeUp 1s ease 1s forwards;
+            opacity:0;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th, table td{
+            padding:12px;
+            text-align:left;
+        }
+
+        table th{
+            background:#4e73df;
+            color:white;
+        }
+
+        table tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+        table tr:hover{
+            background:#dff9fb;
+            transition:0.3s;
+        }
+
+        /* Responsive */
+        @@media(max - width:768px){
+            .main{
+                margin-left:0;
+            }
+            .sidebar{
+                left:-250px;
+            }
+            #toggle:checked ~ .sidebar{
+                left:0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <input type="checkbox" id="toggle">
+    <label for="toggle" class="toggle-btn">☰</label>
+
+    <div class="sidebar">
+        <h2>Student Portal</h2>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">My Courses</a></li>
+            <li><a href="#">Assignments</a></li>
+            <li><a href="#">Results</a></li>
+            <li><a href="#">Profile</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>Welcome, Student 👋</h1>
+            <p>Your academic overview</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Mathematics</h3>
+                <p>Progress</p>
+                <div class="progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Science</h3>
+                <p>Progress</p>
+                <div class="progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>English</h3>
+                <p>Progress</p>
+                <div class="progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Computer</h3>
+                <p>Progress</p>
+                <div class="progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <h2>Recent Results</h2>
+            <br>
+            <table>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Mathematics</td>
+                    <td>85</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>Science</td>
+                    <td>78</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>English</td>
+                    <td>72</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>Computer</td>
+                    <td>91</td>
+                    <td>Pass</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
